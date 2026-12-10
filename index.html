@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+LED
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إضاءة LED داخلية للسيارة + قطع غيار الهياكل - الجزائر</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Cairo',sans-serif}
+:root{--glow:#a855f7}
+.strip{height:6px;border-radius:9999px;background:var(--glow);box-shadow:0 0 18px 4px var(--glow),0 0 60px 14px color-mix(in srgb,var(--glow) 45%,transparent);transition:all .4s}
+.hero-glow{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--glow) 28%,transparent),transparent 65%),#0b0b14;transition:background .4s}
+.sw{width:38px;height:38px;border-radius:9999px;border:3px solid transparent;cursor:pointer;transition:transform .2s}
+.sw.on{border-color:#fff;transform:scale(1.15)}
+.car-tag{transition:all .25s}
+.car-tag:hover{background:#7c3aed;color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(124,58,237,.35)}
+.card-item{transition:all .3s}
+.card-item:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+<header class="bg-[#0b0b14] text-white py-4 shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <span class="bg-violet-500 text-white font-black px-2 py-1 rounded text-lg">LED</span>
+      <h1 class="text-xl font-bold">ليد كار الجزائر</h1>
+    </div>
+    <a href="#order-form" class="bg-violet-500 hover:bg-violet-600 text-white font-bold px-4 py-2 rounded-lg transition text-sm">اطلب الآن</a>
+  </div>
+</header>
+
+<!-- ====== قسم منتج الإضاءة ====== -->
+<section id="home" class="hero-glow text-white py-12 px-4">
+  <div class="container mx-auto max-w-5xl grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <span class="bg-violet-500/20 text-violet-200 border border-violet-400/30 px-3 py-1 rounded-full text-xs font-semibold">تركيب سهل بدون كهربائي</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-4 leading-tight">أضواء LED داخلية تغيّر أجواء سيارتك</h2>
+      <p class="text-gray-300 mt-4 text-base leading-relaxed">شرائط إضاءة للوحة القيادة والأبواب وأسفل المقاعد، بألوان متعددة وتحكم عن بعد. تتصل بولاعة السيارة وتعمل مباشرة.</p>
+      <div class="mt-6 flex items-baseline gap-3">
+        <span class="text-4xl font-black text-violet-300">2,500 دج</span>
+        <span class="text-gray-400 line-through text-lg">3,500 دج</span>
+      </div>
+      <p class="text-sm text-emerald-400 mt-1">✓ توصيل سريع لجميع الولايات الـ 58</p>
+    </div>
+
+    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl">
+      <div class="strip mb-6"></div>
+      <p class="text-sm text-gray-300 mb-3">اختر لونًا لتجربة الإضاءة:</p>
+      <div class="flex gap-3 flex-wrap mb-6" id="swatches"></div>
+      <h3 class="text-lg font-bold text-violet-300 mb-3 border-b border-white/10 pb-2">محتويات الطقم:</h3>
+      <ul class="space-y-3 text-sm">
+        <li><b class="text-white">شرائط LED مرنة</b> <span class="text-gray-400">— للوحة القيادة والأبواب وأسفل المقاعد.</span></li>
+        <li><b class="text-white">جهاز تحكم عن بعد</b> <span class="text-gray-400">— تغيير الألوان وأنماط الإضاءة والسطوع.</span></li>
+        <li><b class="text-white">وصلة ولاعة السيارة 12V</b> <span class="text-gray-400">— تشغيل مباشر دون تمديد أسلاك.</span></li>
+        <li><b class="text-white">لاصق وأدوات تثبيت</b> <span class="text-gray-400">— لتركيب نظيف في دقائق.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====== قسم قطع غيار الهياكل الجديد ====== -->
+<section id="body-kits" class="py-14 px-4 bg-gradient-to-b from-slate-100 to-white">
+  <div class="container mx-auto max-w-6xl">
+
+    <div class="text-center mb-10">
+      <span class="inline-block bg-amber-100 text-amber-800 border border-amber-300 px-4 py-1 rounded-full text-xs font-bold mb-3">📦 متوفر الآن</span>
+      <h2 class="text-3xl md:text-4xl font-black text-slate-900 leading-tight">تجديد واجهة سيارتك صار أسهل</h2>
+      <p class="text-gray-600 mt-2 text-lg">بالألوان أو بالأسود 🎨⬛</p>
+      <p class="text-gray-700 mt-4 max-w-3xl mx-auto leading-relaxed">
+        طقم هيكل خارجي كامل لسيارة <b class="text-violet-700">هيونداي أكسنت</b>،
+        <b>أطوس</b>، <b>بيكانتو 1/2/3/4/5</b>، <b>I10</b>، <b>أربي</b>، <b>CRD</b>،
+        <b>شيفروليه أفيو</b>، <b>ألتو</b>، <b>ديفام</b>، <b>ماريتي</b>… إلى آخره.
+        <br><span class="text-violet-700 font-bold">أرسل اسم سيارتك لصفحة البريد، وبإذن الله تلقى حاجتك عدنا.</span>
+      </p>
+    </div>
+
+    <!-- ماركات السيارات -->
+    <div class="flex flex-wrap justify-center gap-2 mb-12" id="carBrands"></div>
+
+    <!-- محتويات الطقم -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+      <div class="card-item bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <div class="text-2xl mb-2">🛡️</div>
+        <h4 class="font-bold text-slate-900 mb-1">مصد أمامي (برشوك)</h4>
+        <p class="text-sm text-gray-500">مميز وبجودة عالية، جاهز للطلاء.</p>
+      </div>
+      <div class="card-item bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <div class="text-2xl mb-2">🚗</div>
+        <h4 class="font-bold text-slate-900 mb-1">ليزال رفارف أمامية</h4>
+        <p class="text-sm text-gray-500">يمين + يسار، مطابقة تامة للأصل.</p>
+      </div>
+      <div class="card-item bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <div class="text-2xl mb-2">💡</div>
+        <h4 class="font-bold text-slate-900 mb-1">كشافات ضباب (انتبرير)</h4>
+        <p class="text-sm text-gray-500">كاملة وجاهزة للتركيب.</p>
+      </div>
+      <div class="card-item bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <div class="text-2xl mb-2">🔲</div>
+        <h4 class="font-bold text-slate-900 mb-1">قريل برشوك + كاج انتبرير</h4>
+        <p class="text-sm text-gray-500">تشكيلة كاملة بأسعار مناسبة.</p>
+      </div>
+      <div class="card-item bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <div class="text-2xl mb-2">🔦</div>
+        <h4 class="font-bold text-slate-900 mb-1">مصباح خلفي وأمامي</h4>
+        <p class="text-sm text-gray-500">جودة عالية وأسعار تنافسية.</p>
+      </div>
+      <div class="card-item bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <div class="text-2xl mb-2">⚙️</div>
+        <h4 class="font-bold text-slate-900 mb-1">كل قطع غيار الهياكل</h4>
+        <p class="text-sm text-gray-500">أرسل اسم القطعة لصفحة البريد مباشرة.</p>
+      </div>
+    </div>
+
+    <!-- شارة الجودة -->
+    <div class="bg-[#0b0b14] text-white rounded-2xl p-6 md:p-8 text-center mb-10">
+      <div class="flex flex-wrap justify-center gap-4 md:gap-8 text-lg font-black">
+        <span class="text-emerald-400">⚠️ السعر</span>
+        <span class="text-violet-400">⚠️ الجودة</span>
+        <span class="text-amber-400">⚠️ المعاملة</span>
+      </div>
+      <p class="text-gray-400 text-sm mt-3">ثلاثة معايير نضمنها لك في كل قطعة</p>
+    </div>
+
+    <!-- العناوين -->
+    <div class="grid md:grid-cols-2 gap-4 mb-10">
+      <div class="bg-white rounded-xl p-5 border-2 border-violet-200 shadow-sm relative overflow-hidden">
+        <span class="absolute top-0 left-0 bg-violet-500 text-white text-xs font-black px-3 py-1 rounded-br-xl">المحل الأول</span>
+        <div class="flex items-start gap-3 mt-3">
+          <span class="text-2xl">📍</span>
+          <div>
+            <h4 class="font-bold text-slate-900">الشط — ولاية الوادي</h4>
+            <p class="text-sm text-gray-600 mt-1">مقابل محور الدوران الأساسي / الرومبوان الرئيسي</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-5 border-2 border-violet-200 shadow-sm relative overflow-hidden">
+        <span class="absolute top-0 left-0 bg-violet-500 text-white text-xs font-black px-3 py-1 rounded-br-xl">الفرع الثاني</span>
+        <div class="flex items-start gap-3 mt-3">
+          <span class="text-2xl">📍</span>
+          <div>
+            <h4 class="font-bold text-slate-900">النزلة</h4>
+            <p class="text-sm text-gray-600 mt-1">مقابل ثانوية السعيد عبد الحي</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- التواصل -->
+    <div class="bg-gradient-to-l from-violet-600 to-violet-500 text-white rounded-2xl p-6 text-center">
+      <p class="text-lg font-bold mb-3">📞 للاستفسار أو الطلب</p>
+      <p class="text-violet-100 text-sm mb-4">راسلنا على الخاص أو اتصل بنا مباشرة</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="tel:+21321381313" class="bg-white text-violet-700 font-bold px-5 py-2.5 rounded-lg hover:bg-violet-50 transition">📞 اتصل بنا</a>
+        <a href="mailto:support@ledcar-dz.com" class="bg-violet-700/40 border border-white/30 text-white font-bold px-5 py-2.5 rounded-lg hover:bg-violet-700/60 transition">✉️ أرسل بريداً</a>
+        <a href="#order-form" class="bg-[#0b0b14] text-white font-bold px-5 py-2.5 rounded-lg hover:bg-black transition">🛒 اطلب الآن</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====== قسم استمارة الطلب ====== -->
+<section id="order-form" class="py-12 px-4 flex-grow">
+  <div class="container mx-auto max-w-2xl">
+    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 md:p-8">
+      <div class="text-center mb-8">
+        <h3 class="text-2xl font-black text-slate-900">استمارة تسجيل الطلبية</h3>
+        <p class="text-gray-500 text-sm mt-1">يرجى ملء المعلومات بدقة لتأكيد الطلب</p>
+      </div>
+
+      <form id="checkoutForm" class="space-y-5">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">الاسم <span class="text-red-500">*</span></label>
+            <input type="text" id="firstName" required placeholder="أدخل اسمك" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">اللقب <span class="text-red-500">*</span></label>
+            <input type="text" id="lastName" required placeholder="أدخل لقبك" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none">
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف الأول <span class="text-red-500">*</span></label>
+            <input type="tel" id="phone1" required pattern="0[567][0-9]{8}" placeholder="05/06/07XXXXXXXX" dir="ltr" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none text-right">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف الثاني (اختياري)</label>
+            <input type="tel" id="phone2" pattern="0[567][0-9]{8}" placeholder="رقم احتياطي" dir="ltr" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none text-right">
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">الولاية <span class="text-red-500">*</span></label>
+            <select id="wilayaSelect" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none bg-white">
+              <option value="">-- اختر الولاية --</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">البلدية <span class="text-red-500">*</span></label>
+            <select id="communeSelect" required disabled class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none bg-gray-100 disabled:cursor-not-allowed">
+              <option value="">-- اختر الولاية أولاً --</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">رقم بطاقة التعريف الوطنية البيومترية <span class="text-red-500">*</span></label>
+            <input type="text" id="nationalId" required maxlength="18" placeholder="18 رقماً" dir="ltr" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none text-right">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">آخر 8 أرقام من البطاقة الذهبية <span class="text-red-500">*</span></label>
+            <input type="text" id="edahabiaLast8" required maxlength="8" placeholder="أدخل آخر 8 أرقام" dir="ltr" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none text-right">
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">تاريخ انتهاء صلاحية البطاقة <span class="text-red-500">*</span></label>
+            <input type="text" id="cardExpiry" required placeholder="MM/YY" maxlength="5" dir="ltr" inputmode="numeric" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none text-right">
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">رمز التحقق CVC (3 أرقام) <span class="text-red-500">*</span></label>
+            <input type="text" id="cardCvc" required placeholder="123" maxlength="3" pattern="[0-9]{3}" dir="ltr" inputmode="numeric" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 outline-none text-right">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">نوع المنتج المطلوب</label>
+          <select id="productType" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 outline-none bg-white">
+            <option>طقم إضاءة LED داخلي — 2,500 دج</option>
+            <option>طقم هيكل خارجي — السعر عند الطلب</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-gray-700 mb-2">طريقة الدفع المفضلة <span class="text-red-500">*</span></label>
+          <div class="grid md:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-violet-50 border-violet-500 bg-violet-50/40">
+              <input type="radio" name="paymentMethod" value="cod" checked class="accent-violet-600 w-4 h-4">
+              <div><span class="font-bold text-sm block">الدفع عند الاستلام</span><span class="text-xs text-gray-500">ادفع نقداً عند وصول الطرد</span></div>
+            </label>
+            <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-violet-50">
+              <input type="radio" name="paymentMethod" value="edahabia" class="accent-violet-600 w-4 h-4">
+              <div><span class="font-bold text-sm block">البطاقة الذهبية / CIB</span><span class="text-xs text-gray-500">عبر البوابة الرسمية الآمنة SATIM</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-gray-600">سعر المنتج:</span><span id="productPrice" class="font-bold">2,500 دج</span></div>
+          <div class="flex justify-between"><span class="text-gray-600">تكلفة التوصيل:</span><span id="shippingCost" class="font-bold text-emerald-600">يحدد حسب الولاية</span></div>
+          <div class="border-t border-slate-200 pt-2 flex justify-between text-base font-black text-slate-900"><span>المبلغ الإجمالي:</span><span id="totalCost" class="text-violet-600">2,500 دج</span></div>
+        </div>
+
+        <button type="submit" class="w-full bg-violet-500 hover:bg-violet-600 text-white font-black py-3.5 rounded-xl shadow-md transition text-lg">تأكيد الطلب الآن</button>
+      </form>
+
+      <div id="successAlert" class="hidden mt-6 p-5 bg-emerald-50 border border-emerald-300 rounded-xl text-center">
+        <h4 class="text-emerald-800 font-bold text-lg">تم تسجيل طلبيتك بنجاح!</h4>
+        <p id="summaryText" class="text-emerald-700 text-sm mt-2"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="bg-[#0b0b14] text-gray-400 py-10 px-4 mt-auto text-sm">
+  <div class="container mx-auto max-w-5xl grid md:grid-cols-2 gap-8">
+    <div>
+      <h4 class="text-white font-bold text-base mb-4 border-b border-white/10 pb-2">روابط سريعة</h4>
+      <ul class="space-y-2">
+        <li><a href="#home" class="hover:text-violet-300 transition">الرئيسية</a></li>
+        <li><a href="#body-kits" class="hover:text-violet-300 transition">قطع غيار الهياكل</a></li>
+        <li><a href="#order-form" class="hover:text-violet-300 transition">تسجيل الطلبية</a></li>
+        <li><a href="#contact" class="hover:text-violet-300 transition">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-bold text-base mb-4 border-b border-white/10 pb-2">اتصل بنا</h4>
+      <ul class="space-y-2 text-xs md:text-sm">
+        <li>الهاتف: <span dir="ltr" class="text-gray-200 font-bold">+213 21 38 13 13</span></li>
+        <li>📍 الشط — ولاية الوادي (مقابل الرومبوان الرئيسي)</li>
+        <li>📍 النزلة (مقابل ثانوية السعيد عبد الحي)</li>
+        <li>البريد الإلكتروني: <span class="text-gray-200">support@ledcar-dz.com</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="text-center text-xs text-gray-500 mt-8 pt-4 border-t border-white/10">© 2026 ليد كار الجزائر - جميع الحقوق محفوظة.</div>
+</footer>
+
+<script>
+const PRICE = 2500;
+const W = [
+["أدرار",1100,"أدرار،رقان،تيميمون،أولف،زاوية كنتة،فنوغيل"],
+["الشلف",600,"الشلف،تنس،بوقادير،وادي الفضة،عين مران،الشطية"],
+["الأغواط",850,"الأغواط،أفلو،عين ماضي،قصر الحيران،حاسي الرمل"],
+["أم البواقي",650,"أم البواقي،عين البيضاء،عين مليلة،عين فكرون،مسكيانة"],
+["باتنة",600,"باتنة،بريكة،عين التوتة،مروانة،أريس،نقاوس"],
+["بجاية",600,"بجاية،أقبو،سيدي عيش،الخراطة،أميزور،تازمالت"],
+["بسكرة",700,"بسكرة،طولقة،سيدي عقبة،أورلال،القنطرة،زريبة الوادي"],
+["بشار",1100,"بشار،القنادسة،العبادلة،تاغيت،بني ونييف"],
+["البليدة",500,"البليدة،بوفاريك،الأربعاء،موزاية،أولاد يعيش،العفرون"],
+["البويرة",550,"البويرة،الأخضرية،سور الغزلان،مشدالله،عين بسام"],
+["تمنراست",1400,"تمنراست،أبلسة،تاظروك،إدلس"],
+["تبسة",700,"تبسة،بئر العاتر،الشريعة،الونزة،العوينات"],
+["تلمسان",700,"تلمسان،مغنية،الغزوات،الرمشي،سبدو،منصورة"],
+["تيارت",650,"تيارت،فرندة،السوقر،مهدية،قصر الشلالة"],
+["تيزي وزو",550,"تيزي وزو،عزازقة،ذراع بن خدة،الأربعاء نايث إيراثن،بوغني،تيقزيرت"],
+["الجزائر",400,"الجزائر الوسطى،باب الزوار،بئر مراد رايس،الشراقة،الدار البيضاء،حسين داي،الحراش،زرالدة،درارية،الرويبة"],
+["الجلفة",750,"الجلفة،عين وسارة،مسعد،حاسي بحبح،الشارف"],
+["جيجل",600,"جيجل،الطاهير،الميلية،العوانة،زيامة منصورية"],
+["سطيف",550,"سطيف،العلمة،عين ولمان،بوقاعة،عين أرنات،عين الكبيرة"],
+["سعيدة",700,"سعيدة،عين الحجر،يوب،سيدي بوبكر"],
+["سكيكدة",600,"سكيكدة،عزابة،القل،الحروش،تمالوس"],
+["سيدي بلعباس",650,"سيدي بلعباس،تلاغ،سفيزف،بن باديس،رأس الماء"],
+["عنابة",600,"عنابة،البوني،الحجار،برحال،سرايدي"],
+["قالمة",650,"قالمة،وادي الزناتي،بوشقوف،هيليوبوليس"],
+["قسنطينة",550,"قسنطينة،الخروب،حامة بوزيان،عين السمارة،ديدوش مراد،زيغود يوسف"],
+["المدية",550,"المدية،البرواقية،قصر البخاري،تابلاط،بني سليمان"],
+["مستغانم",600,"مستغانم،عين تادلس،سيدي علي،حاسي ماماش"],
+["المسيلة",650,"المسيلة،بوسعادة،سيدي عيسى،مقرة،عين الملح"],
+["معسكر",650,"معسكر،سيق،المحمدية،تيغنيف،غريس"],
+["ورقلة",900,"ورقلة،حاسي مسعود،الرويسات،سيدي خويلد"],
+["وهران",550,"وهران،بئر الجير،السانية،أرزيو،عين الترك،قديل،بطيوة"],
+["البيض",850,"البيض،بوقطب،الأبيض سيدي الشيخ،بريزينة"],
+["إليزي",1400,"إليزي،إن أمناس،برج عمر إدريس"],
+["برج بوعريريج",550,"برج بوعريريج،رأس الوادي،منصورة،برج الغدير"],
+["بومرداس",500,"بومرداس،برج منايل،بودواو،دلس،خميس الخشنة،الثنية"],
+["الطارف",650,"الطارف،القالة،الذرعان،بن مهيدي،بوحجار"],
+["تندوف",1400,"تندوف،أم العسل"],
+["تيسمسيلت",650,"تيسمسيلت،ثنية الحد،برج بونعامة،لرجام"],
+["الوادي",850,"الوادي،قمار،الرباح،الدبيلة،جامعة"],
+["خنشلة",650,"خنشلة،قايس،ششار،أولاد رشاش"],
+["سوق أهراس",650,"سوق أهراس،سدراتة،مداوروش،تاورة"],
+["تيبازة",500,"تيبازة،القليعة،شرشال،حجوط،فوكة،بواسماعيل"],
+["ميلة",600,"ميلة،شلغوم العيد،فرجيوة،تاجنانت،قرارم قوقة"],
+["عين الدفلى",550,"عين الدفلى،خميس مليانة،مليانة،العطاف،جندل"],
+["النعامة",850,"النعامة،المشرية،عين الصفراء،مغرار"],
+["عين تموشنت",650,"عين تموشنت،بني صاف،حمام بوحجر،العامرية"],
+["غرداية",850,"غرداية،متليلي،بريان،القرارة،ضاية بن ضحوة"],
+["غليزان",600,"غليزان،وادي رهيو،مازونة،زمورة،جديوية"],
+["تيميمون",1100,"تيميمون،شروين،أوقروت،تنركوك"],
+["برج باجي مختار",1500,"برج باجي مختار،تيمياوين"],
+["أولاد جلال",750,"أولاد جلال،سيدي خالد،الدوسن"],
+["بني عباس",1100,"بني عباس،كرزاز،إقلي،الواتة"],
+["عين صالح",1300,"عين صالح،فقارة الزوى،إن غار"],
+["عين قزام",1500,"عين قزام،تين زواتين"],
+["تقرت",850,"تقرت،تماسين،الطيبات،المقارين"],
+["جانت",1400,"جانت،برج الحواس"],
+["المغير",800,"المغير،جامعة،سيدي خليل،أم الطيور"],
+["المنيعة",950,"المنيعة،حاسي الفحل،حاسي القارة"]
+];
+
+const $ = id => document.getElementById(id);
+const wil = $("wilayaSelect"), com = $("communeSelect");
+const fmt = n => n.toLocaleString("en-US") + " دج";
+
+// ماركات السيارات
+const carBrands = ["هيونداي أكسنت","أطوس","بيكانتو 1/2/3/4/5","I10","أربي","CRD","شيفروليه أفيو","ألتو","ديفام","ماريتي","+ سيارتك"];
+carBrands.forEach(name => {
+  const t = document.createElement("span");
+  t.className = "car-tag cursor-default bg-white border border-gray-300 text-gray-700 font-bold text-sm px-4 py-2 rounded-full shadow-sm";
+  t.textContent = name;
+  $("carBrands").appendChild(t);
+});
+
+// تجربة الألوان
+const colors = ["#a855f7","#3b82f6","#ef4444","#22c55e","#f8fafc","#f59e0b"];
+colors.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "sw" + (i ? "" : " on"); b.style.background = c;
+  b.setAttribute("aria-label", "لون " + (i + 1));
+  b.onclick = () => {
+    document.documentElement.style.setProperty("--glow", c);
+    document.querySelectorAll(".sw").forEach(s => s.classList.remove("on"));
+    b.classList.add("on");
+  };
+  $("swatches").appendChild(b);
+});
+
+// الولايات
+W.forEach((w, i) => {
+  const o = document.createElement("option");
+  o.value = i; o.textContent = String(i + 1).padStart(2, "0") + " - " + w[0];
+  wil.appendChild(o);
+});
+
+wil.addEventListener("change", function () {
+  com.innerHTML = '<option value="">-- اختر البلدية --</option>';
+  if (this.value !== "") {
+    const w = W[this.value];
+    com.disabled = false; com.classList.replace("bg-gray-100", "bg-white");
+    w[2].split("،").forEach(c => { const o = document.createElement("option"); o.value = o.textContent = c; com.appendChild(o); });
+    updateTotals(w[1]);
+  } else {
+    com.disabled = true; com.classList.replace("bg-white", "bg-gray-100");
+    $("shippingCost").textContent = "يحدد حسب الولاية";
+    updateTotals(0, true);
+  }
+});
+
+// تحديث الإجمالي حسب المنتج
+let currentShipping = 0, currentBase = PRICE, extraPrice = 0;
+$("productType").addEventListener("change", function () {
+  if (this.selectedIndex === 0) { currentBase = PRICE; extraPrice = 0; }
+  else { currentBase = 0; extraPrice = 0; }
+  updateTotals(currentShipping);
+});
+
+function updateTotals(shipping, reset) {
+  currentShipping = reset ? 0 : shipping;
+  if ($("productType").selectedIndex === 0) {
+    $("productPrice").textContent = fmt(PRICE);
+    if (!reset) { $("shippingCost").textContent = fmt(currentShipping); $("totalCost").textContent = fmt(PRICE + currentShipping); }
+    else { $("totalCost").textContent = fmt(PRICE); }
+  } else {
+    $("productPrice").textContent = "حسب القطعة";
+    if (!reset) { $("shippingCost").textContent = fmt(currentShipping); $("totalCost").textContent = "يحدد بعد الاتصال + " + fmt(currentShipping); }
+    else { $("totalCost").textContent = "يحدد بعد الاتصال"; }
+  }
+}
+
+// تنسيق تاريخ الانتهاء MM/YY
+$("cardExpiry").addEventListener("input", function () {
+  let v = this.value.replace(/[^0-9]/g, "").slice(0, 4);
+  if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+  this.value = v;
+  this.classList.remove("border-red-500");
+  if (v.length === 5) {
+    const [mm] = v.split("/").map(Number);
+    if (mm < 1 || mm > 12) this.classList.add("border-red-500");
+  }
+});
+
+// تقييد CVC
+$("cardCvc").addEventListener("input", function () {
+  this.value = this.value.replace(/[^0-9]/g, "").slice(0, 3);
+});
+
+// تقييد رقم بطاقة التعريف
+$("nationalId").addEventListener("input", function () {
+  this.value = this.value.replace(/[^0-9]/g, "").slice(0, 18);
+});
+
+$("checkoutForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const expiry = $("cardExpiry").value;
+  if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+    alert("يرجى إدخال تاريخ انتهاء صحيح بصيغة MM/YY");
+    $("cardExpiry").focus();
+    return;
+  }
+  const w = W[wil.value];
+  const product = $("productType").value;
+  const totalTxt = $("totalCost").textContent;
+  $("summaryText").innerHTML = `شكراً <strong>${$("firstName").value.trim()} ${$("lastName").value.trim()}</strong>. تم تسجيل طلبك (<strong>${product.split(" — ")[0]}</strong>) إلى <strong>${String(+wil.value + 1).padStart(2, "0")} - ${w[0]} (${com.value})</strong> بمبلغ إجمالي <strong>${totalTxt}</strong>. سنتصل بك قريباً لتأكيد الطلب.`;
+  $("successAlert").classList.remove("hidden");
+  $("successAlert").scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
